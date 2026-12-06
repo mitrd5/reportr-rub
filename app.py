@@ -10,7 +10,7 @@
 ║      python reporter_bot.py                                         ║
 ╚══════════════════════════════════════════════════════════════════════╝
 """
-
+from aiogram.client.session.aiohttp import AiohttpSession
 import asyncio
 import logging
 import os
@@ -4574,7 +4574,14 @@ async def global_error_handler(update: Update, exception: Exception) -> bool:
 def build_app() -> tuple[Bot, Dispatcher]:
     init_db()
     mark_stale_ops()
-    bot = Bot(token=TELEGRAM_TOKEN)
+    session = AiohttpSession(
+    proxy="http://proxy.server:3128"
+)
+
+bot = Bot(
+    token=TELEGRAM_TOKEN,
+    session=session
+)
     dp = Dispatcher()
     router = Router()
 
