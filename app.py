@@ -4570,13 +4570,14 @@ async def global_error_handler(update: Update, exception: Exception) -> bool:
     return True
 
 
+
 def build_app() -> tuple[Bot, Dispatcher]:
-bot = Bot(
-    token=TELEGRAM_TOKEN,
-    session=session
-)
+    bot = Bot(
+        token=TELEGRAM_TOKEN
+    )
     dp = Dispatcher()
     router = Router()
+
 
     # ── دستورات ──
     router.message.register(cmd_start, CommandStart())
